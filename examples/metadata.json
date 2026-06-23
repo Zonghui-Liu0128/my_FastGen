@@ -1,0 +1,44 @@
+[
+  {
+    "name": "ti2v_long",
+    "task": "ti2v",
+    "prompt_file": "TI2V_测试1_真实人像_long.txt",
+    "image_file": "TI2V_测试1_真实人像.jpg",
+    "height": 704,
+    "width": 1184,
+    "num_frames": 81,
+    "fps": 24,
+    "output_file": "results_wan22_5b_diffusers/ti2v_long_704x1184_81f_24fps.mp4"
+  },
+  {
+    "name": "ti2v_short",
+    "task": "ti2v",
+    "prompt_file": "TI2V_测试1_真实人像_short.txt",
+    "image_file": "TI2V_测试1_真实人像.jpg",
+    "height": 704,
+    "width": 1184,
+    "num_frames": 81,
+    "fps": 24,
+    "output_file": "results_wan22_5b_diffusers/ti2v_short_704x1184_81f_24fps.mp4"
+  },
+  {
+    "name": "t2v_long",
+    "task": "t2v",
+    "prompt_file": "T2V_测试1_三花猫_long.txt",
+    "height": 704,
+    "width": 1280,
+    "num_frames": 81,
+    "fps": 24,
+    "output_file": "results_wan22_5b_diffusers/t2v_long_704x1280_81f_24fps.mp4"
+  },
+  {
+    "name": "t2v_short",
+    "task": "t2v",
+    "prompt_file": "T2V_测试1_三花猫_short.txt",
+    "height": 704,
+    "width": 1280,
+    "num_frames": 81,
+    "fps": 24,
+    "output_file": "results_wan22_5b_diffusers/t2v_short_704x1280_81f_24fps.mp4"
+  }
+]
