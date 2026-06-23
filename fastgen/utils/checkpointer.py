@@ -163,17 +163,19 @@ class Checkpointer:
 
         if optimizer_dict is not None:
             logger.info("Loading the optimizer_dict...")
+            optimizer_state = state.get("optimizer") or {}
             for k, v in optimizer_dict.items():
-                if k in state["optimizer"] and v is not None:
-                    v.load_state_dict(state["optimizer"][k])
+                if k in optimizer_state and v is not None:
+                    v.load_state_dict(optimizer_state[k])
                 else:
                     logger.warning(f"Optimizer {k} not found in checkpoint.")
 
         if scheduler_dict is not None:
             logger.info("Loading the scheduler_dict...")
+            scheduler_state = state.get("scheduler") or {}
             for k, v in scheduler_dict.items():
-                if k in state["scheduler"] and v is not None:
-                    v.load_state_dict(state["scheduler"][k])
+                if k in scheduler_state and v is not None:
+                    v.load_state_dict(scheduler_state[k])
                 else:
                     logger.warning(f"Scheduler {k} not found in checkpoint.")
 
@@ -397,9 +399,11 @@ class FSDPCheckpointer(Checkpointer):
         if optimizer_dict is not None:
             for k, v in optimizer_dict.items():
                 logger.info(f"Loading the FSDP optimizer dict for key {k}...")
+                if not os.path.exists(f"{path}.{k}_optim"):
+                    logger.warning(f"Optimizer {k} not found in checkpoint, skipping.")
+                    continue
                 optim_wrapper = OptimizerWrapper(model=model_dict[k], optimizer=v)
                 optim_state_dict = optim_wrapper.state_dict()
-                assert os.path.exists(f"{path}.{k}_model"), f"Key {k} does not exist in FSDP model dict"
                 storage_reader = self.get_storage_reader(checkpoint_path=f"{path}.{k}_optim")
 
                 try:

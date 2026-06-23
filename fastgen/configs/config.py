@@ -65,6 +65,10 @@ class BaseCheckpointerConfig:
     use_s3: bool = False
     s3_container: str = "s3://checkpoints/fastgen"
     s3_credential: str = "./credentials/s3.json"
+    save_optimizer: bool = True
+    save_scheduler: bool = True
+    save_grad_scaler: bool = True
+    save_callbacks: bool = True
 
     # path to pretrained model (from previous stages),
     # it's used by loading fsdp/ddp trained ckpt to an fsdp/ddp pipeline

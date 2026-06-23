@@ -264,12 +264,13 @@ class Trainer:
         logger.info(f"Saving checkpoint iteration {iteration}")
         self.callbacks.on_save_checkpoint_start(model, iteration=iteration)
         # awaken the dataloader to avoid timeout
+        checkpointer_config = self.config.trainer.checkpointer
         path = self.checkpointer.save(
             model.model_dict,
-            optimizer_dict=model.optimizer_dict,
-            scheduler_dict=model.scheduler_dict,
-            grad_scaler=model.grad_scaler,
-            callbacks=self.callbacks,
+            optimizer_dict=model.optimizer_dict if getattr(checkpointer_config, "save_optimizer", True) else None,
+            scheduler_dict=model.scheduler_dict if getattr(checkpointer_config, "save_scheduler", True) else None,
+            grad_scaler=model.grad_scaler if getattr(checkpointer_config, "save_grad_scaler", True) else None,
+            callbacks=self.callbacks if getattr(checkpointer_config, "save_callbacks", True) else None,
             path=path,
             iteration=iteration,
         )
